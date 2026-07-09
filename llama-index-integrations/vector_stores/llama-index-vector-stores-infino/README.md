@@ -1,9 +1,4 @@
-# llama-index-vector-stores-infino
-
-[![PyPI](https://img.shields.io/pypi/v/llama-index-vector-stores-infino.svg)](https://pypi.org/project/llama-index-vector-stores-infino/)
-[![Downloads](https://img.shields.io/pypi/dm/llama-index-vector-stores-infino.svg)](https://pypi.org/project/llama-index-vector-stores-infino/)
-[![Python](https://img.shields.io/pypi/pyversions/llama-index-vector-stores-infino.svg)](https://pypi.org/project/llama-index-vector-stores-infino/)
-[![License](https://img.shields.io/pypi/l/llama-index-vector-stores-infino.svg)](https://www.apache.org/licenses/LICENSE-2.0)
+# LlamaIndex Vector_Stores Integration: Infino
 
 **LlamaIndex over [Infino](https://github.com/infino-ai/infino) — vector,
 full-text (BM25), hybrid (RRF), and SQL-native retrieval over one copy of your
@@ -190,13 +185,9 @@ See [Infino](https://github.com/infino-ai/infino) for engine internals.
 ## Development
 
 ```sh
-make install      # pip install -e ".[test,lint]"
-make unit         # unit tests (no engine)
-make integration  # integration + end-to-end tests on a real Infino temp dir
-make lint type    # ruff + mypy
-make build        # build sdist + wheel into dist/
-make smoke        # build the wheel, install it in a clean venv, run the smoke test
-make clean        # remove build artifacts and caches
+make test    # run tests via pytest
+make lint    # pre-commit (black, ruff, codespell) + mypy
+make format  # autoformat (black)
 ```
 
 ## License

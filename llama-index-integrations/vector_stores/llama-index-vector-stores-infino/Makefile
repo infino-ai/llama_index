@@ -1,36 +1,17 @@
-.PHONY: install test unit integration lint format type build smoke clean
+GIT_ROOT ?= $(shell git rev-parse --show-toplevel)
 
-install:
-	pip install -e ".[test,lint]"
+help:	## Show all Makefile targets.
+	@grep -E '^[a-zA-Z_-]+:.*?## .*$$' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "\033[33m%-30s\033[0m %s\n", $$1, $$2}'
 
-test: unit
+format:	## Run code autoformatters (black).
+	pre-commit install
+	git ls-files | xargs pre-commit run black --files
 
-unit:
-	pytest tests/unit -q
+lint:	## Run linters: pre-commit (black, ruff, codespell) and mypy
+	pre-commit install && git ls-files | xargs pre-commit run --show-diff-on-failure --files
 
-integration:
-	pytest tests/integration -q
+test:	## Run tests via pytest.
+	pytest tests
 
-lint:
-	ruff check .
-
-format:
-	ruff format .
-
-type:
-	mypy llama_index
-
-build:
-	python3 -m pip install --quiet build
-	python3 -m build
-
-smoke: build
-	rm -rf .smoke-venv
-	python3 -m venv .smoke-venv
-	.smoke-venv/bin/pip install --quiet "$$(ls dist/*.whl)" pytest pytest-asyncio
-	.smoke-venv/bin/pytest tests/smoke -q
-	rm -rf .smoke-venv
-
-clean:
-	rm -rf dist build .smoke-venv *.egg-info .pytest_cache .ruff_cache .mypy_cache
-	find . -type d -name __pycache__ -prune -exec rm -rf {} +
+watch-docs:	## Build and watch documentation.
+	sphinx-autobuild docs/ docs/_build/html --open-browser --watch $(GIT_ROOT)/llama_index/

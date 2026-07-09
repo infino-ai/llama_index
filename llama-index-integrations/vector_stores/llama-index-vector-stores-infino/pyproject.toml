@@ -41,9 +41,6 @@ dependencies = [
 [project.urls]
 Homepage = "https://infino.ai"
 Documentation = "https://docs.infino.ai"
-Repository = "https://github.com/infino-ai/llama-index-vector-stores-infino"
-Issues = "https://github.com/infino-ai/llama-index-vector-stores-infino/issues"
-Changelog = "https://github.com/infino-ai/llama-index-vector-stores-infino/releases"
 
 [project.optional-dependencies]
 test = ["pytest", "pytest-asyncio"]
